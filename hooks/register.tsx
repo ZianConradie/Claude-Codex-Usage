@@ -69,6 +69,10 @@ export function formatDuration(ms: number): string {
   return seconds ? `${seconds}s` : 'now'
 }
 
+function formatTime(timestamp: number): string {
+  return new Date(timestamp).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+}
+
 function signed(value: number): string {
   const rounded = Math.round(value)
   return `${rounded >= 0 ? '+' : ''}${rounded}%`
@@ -76,14 +80,14 @@ function signed(value: number): string {
 
 export function label(window: Window, now: number): string {
   const change = delta(window, now)
-  const catchUp = change < 0 ? ` [0% in ${formatDuration(-change * window.windowDurationMins * 600)}]` : ''
+  const catchUpMs = -change * window.windowDurationMins * 600
+  const catchUp = change < 0 ? ` [0% in ${formatDuration(catchUpMs)} (${formatTime(now + catchUpMs)})]` : ''
   return `${remaining(window)}% left    Δ ${signed(change)}${catchUp}`
 }
 
 export function resetLabel(window: Window, now: number): string {
   const resetAt = window.resetsAt * 1000
-  const clock = new Date(resetAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
-  return `resets in ${formatDuration(resetAt - now)} (${clock})`
+  return `resets in ${formatDuration(resetAt - now)} (${formatTime(resetAt)})`
 }
 
 async function stop(ending: boolean) {
