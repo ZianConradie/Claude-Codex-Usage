@@ -30,7 +30,8 @@ test('parses Codex usage and calculates deltas', () => {
 test('shows delta catch-up and reset countdowns', () => {
   const fiveHour = { usedPercent: 70, windowDurationMins: 300, resetsAt: 18_000 }
   const weekly = { usedPercent: 15, windowDurationMins: 10_080, resetsAt: 604_800 }
-  if (label(fiveHour, 10_080_000) !== '30% left    Δ -14% [0% in 42m]') throw new Error('Negative delta catch-up timer failed')
+  const catchUpTime = new Date(10_080_000 + 42 * 60_000).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  if (label(fiveHour, 10_080_000) !== `30% left    Δ -14% [0% in 42m (${catchUpTime})]`) throw new Error('Negative delta catch-up time failed')
   if (label(weekly, 302_400_000) !== '85% left    Δ +35%') throw new Error('Positive delta label failed')
   const fiveHourTime = new Date(fiveHour.resetsAt * 1000).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
   const weeklyTime = new Date(weekly.resetsAt * 1000).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
