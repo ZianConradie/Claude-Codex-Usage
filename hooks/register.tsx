@@ -81,7 +81,9 @@ export function label(window: Window, now: number): string {
 }
 
 export function resetLabel(window: Window, now: number): string {
-  return `resets in ${formatDuration(window.resetsAt * 1000 - now)}`
+  const resetAt = window.resetsAt * 1000
+  const clock = new Date(resetAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  return `resets in ${formatDuration(resetAt - now)} (${clock})`
 }
 
 async function stop(ending: boolean) {

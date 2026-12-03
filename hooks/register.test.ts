@@ -32,7 +32,9 @@ test('shows delta catch-up and reset countdowns', () => {
   const weekly = { usedPercent: 15, windowDurationMins: 10_080, resetsAt: 604_800 }
   if (label(fiveHour, 10_080_000) !== '30% left    Δ -14% [0% in 42m]') throw new Error('Negative delta catch-up timer failed')
   if (label(weekly, 302_400_000) !== '85% left    Δ +35%') throw new Error('Positive delta label failed')
-  if (resetLabel(fiveHour, 10_080_000) !== 'resets in 2h 12m') throw new Error('5-hour reset timer failed')
-  if (resetLabel(weekly, 604_500_000) !== 'resets in 5m') throw new Error('Weekly reset timer failed')
+  const fiveHourTime = new Date(fiveHour.resetsAt * 1000).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  const weeklyTime = new Date(weekly.resetsAt * 1000).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  if (resetLabel(fiveHour, 10_080_000) !== `resets in 2h 12m (${fiveHourTime})`) throw new Error('5-hour reset time failed')
+  if (resetLabel(weekly, 604_500_000) !== `resets in 5m (${weeklyTime})`) throw new Error('Weekly reset time failed')
   if (formatDuration(86_400_000) !== '1d' || formatDuration(0) !== 'now') throw new Error('Duration formatting failed')
 })
