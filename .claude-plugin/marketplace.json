@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-codex-usage",
+  "description": "Claude Code plugin for Codex usage limits and reset timers",
+  "owner": {
+    "name": "Codex Usage maintainers"
+  },
+  "plugins": [
+    {
+      "name": "codex-usage",
+      "description": "Show Codex 5-hour and weekly usage, reset timers, and percentage deltas",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
